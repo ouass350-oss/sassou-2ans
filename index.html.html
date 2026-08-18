@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pour Sassou ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 30px 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #4b1427,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            #32101c,
+            transparent 35%
+        ),
+        #09090c;
+
+    color: white;
+    font-family: Arial, sans-serif;
+
+    overflow-x: hidden;
+}
+
+.container {
+    width: 92%;
+    max-width: 900px;
+
+    padding: 45px 30px;
+    margin: 0 auto;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 25px 80px
+        rgba(0,0,0,0.45);
+
+    position: relative;
+    z-index: 1;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.heart {
+    font-size: 70px;
+    animation: beat 1.6s infinite;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+.small-title {
+    margin-top: 15px;
+
+    color: #ff91ad;
+
+    text-transform: uppercase;
+
+    letter-spacing: 5px;
+
+    font-size: 11px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(
+        45px,
+        9vw,
+        75px
+    );
+
+    font-weight: normal;
+
+    margin: 15px 0;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+}
+
+p {
+    color: #d5d5d5;
+    line-height: 1.8;
+}
+
+button {
+    margin: 10px;
+
+    padding: 15px 30px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4778,
+            #d91d57
+        );
+
+    color: white;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px
+        rgba(255,71,120,0.3);
+}
+
+.secondary {
+    background:
+        rgba(255,255,255,0.08);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.12);
+}
+
+
+/* =========================
+   QR
+========================= */
+
+.qr-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+
+    margin-top: 35px;
+}
+
+.qr-card {
+    padding: 25px;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.1);
+
+    border-radius: 25px;
+}
+
+.qr-card h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.qr-box {
+    width: 240px;
+    max-width: 100%;
+
+    margin: 20px auto;
+
+    padding: 10px;
+
+    background: white;
+
+    border-radius: 20px;
+}
+
+.qr-box img {
+    width: 100%;
+    display: block;
+}
+
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz-box {
+    max-width: 600px;
+
+    margin: 30px auto;
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,0.04);
+}
+
+.answer {
+    display: block;
+
+    width: 100%;
+
+    margin: 12px 0;
+}
+
+.correct {
+    background:
+        #198754 !important;
+}
+
+.wrong {
+    background:
+        #a52b48 !important;
+}
+
+
+/* =========================
+   MOT DE PASSE
+========================= */
+
+input {
+    width: 90%;
+    max-width: 400px;
+
+    padding: 15px;
+
+    margin: 20px 0;
+
+    border-radius: 50px;
+
+    border: 1px solid #555;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+
+/* =========================
+   INDICES
+========================= */
+
+.indices {
+    max-width: 600px;
+
+    margin: 25px auto;
+
+    padding: 25px;
+
+    text-align: left;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    border-radius: 20px;
+}
+
+.indice {
+    margin-bottom: 18px;
+}
+
+.indice:last-child {
+    margin-bottom: 0;
+}
+
+.indice strong {
+    color: #ff91ad;
+}
+
+
+/* =========================
+   LETTRE
+========================= */
+
+.letter {
+    max-width: 700px;
+
+    margin: 30px auto;
+
+    padding: 30px;
+
+    text-align: left;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border-radius: 25px;
+
+    line-height: 1.9;
+}
+
+.letter p {
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px) {
+
+    body {
+        padding: 15px 0;
+    }
+
+    .qr-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 35px 20px;
+    }
+
+    h2 {
+        font-size: 34px;
+    }
+
+    .heart {
+        font-size: 60px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<!-- =====================================================
+     ACCUEIL
+===================================================== -->
+
+<div id="home" class="page active">
+
+    <div class="heart">
+        ❤️
+    </div>
+
+    <div class="small-title">
+        Une petite surprise
+    </div>
+
+    <h1>
+        Pour Sassou
+    </h1>
+
+    <p>
+        J'ai préparé quelque chose
+        spécialement pour toi. ❤️
+    </p>
+
+    <p>
+        Mais tu vas devoir découvrir
+        les surprises une par une...
+    </p>
+
+    <p style="color:#ff91ad;">
+        2 ans de nous ❤️
+    </p>
+
+    <button onclick="showPage('qrs')">
+        Découvrir ma surprise
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     LES 4 QR
+===================================================== -->
+
+<div id="qrs" class="page">
+
+    <div class="heart">
+        ❤️
+    </div>
+
+    <div class="small-title">
+        4 petites étapes
+    </div>
+
+    <h2>
+        Pour toi Sassou
+    </h2>
+
+    <p>
+        Scanne les QR dans l'ordre ❤️
+    </p>
+
+
+    <div class="qr-grid">
+
+
+        <!-- QR 1 -->
+
+        <div class="qr-card">
+
+            <h3>
+                ① Commence ici ❤️
+            </h3>
+
+            <p>
+                Le début de ma petite surprise.
+            </p>
+
+            <div class="qr-box">
+                <img id="qr1" alt="QR Code 1">
+            </div>
+
+            <button onclick="openStep(1)">
+                Ouvrir l'étape
+            </button>
+
+            <button
+                class="secondary"
+                onclick="downloadQR(1)">
+                Télécharger
+            </button>
+
+        </div>
+
+
+        <!-- QR 2 -->
+
+        <div class="qr-card">
+
+            <h3>
+                ② Petit quiz 🎲
+            </h3>
+
+            <p>
+                Voyons si tu me connais vraiment...
+            </p>
+
+            <div class="qr-box">
+                <img id="qr2" alt="QR Code 2">
+            </div>
+
+            <button onclick="openStep(2)">
+                Ouvrir l'étape
+            </button>
+
+            <button
+                class="secondary"
+                onclick="downloadQR(2)">
+                Télécharger
+            </button>
+
+        </div>
+
+
+        <!-- QR 3 -->
+
+        <div class="qr-card">
+
+            <h3>
+                ③ Mot de passe 🔐
+            </h3>
+
+            <p>
+                Une dernière petite énigme...
+            </p>
+
+            <div class="qr-box">
+                <img id="qr3" alt="QR Code 3">
+            </div>
+
+            <button onclick="openStep(3)">
+                Ouvrir l'étape
+            </button>
+
+            <button
+                class="secondary"
+                onclick="downloadQR(3)">
+                Télécharger
+            </button>
+
+        </div>
+
+
+        <!-- QR 4 -->
+
+        <div class="qr-card">
+
+            <h3>
+                ④ Pour toi ❤️
+            </h3>
+
+            <p>
+                La dernière étape...
+            </p>
+
+            <div class="qr-box">
+                <img id="qr4" alt="QR Code 4">
+            </div>
+
+            <button onclick="openStep(4)">
+                Ouvrir l'étape
+            </button>
+
+            <button
+                class="secondary"
+                onclick="downloadQR(4)">
+                Télécharger
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ÉTAPE 1
+===================================================== -->
+
+<div id="step1" class="page">
+
+    <div class="heart">
+        ❤️
+    </div>
+
+    <div class="small-title">
+        Première étape
+    </div>
+
+    <h2>
+        Commence ici
+    </h2>
+
+    <p>
+        Si tu es arrivée jusqu'ici,
+        c'est que tu as trouvé
+        le premier petit bout
+        de ma surprise. ❤️
+    </p>
+
+    <p>
+        Aujourd'hui ça fait
+        <strong>2 ans</strong>
+        que notre histoire a commencé.
+    </p>
+
+    <p>
+        Et j'ai voulu te préparer
+        quelque chose de différent,
+        que tu vas découvrir
+        petit à petit.
+    </p>
+
+    <p>
+        Ce n'est que le début... ❤️
+    </p>
+
+    <button onclick="showPage('step2')">
+        Continuer →
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     ÉTAPE 2 — QUIZ
+===================================================== -->
+
+<div id="step2" class="page">
+
+    <div class="heart">
+        🎲
+    </div>
+
+    <div class="small-title">
+        Deuxième étape
+    </div>
+
+    <h2>
+        Petit quiz ❤️
+    </h2>
+
+    <div class="quiz-box">
+
+        <p id="progress"></p>
+
+        <h3 id="question"></h3>
+
+        <div id="answers"></div>
+
+        <p id="feedback"></p>
+
+        <button
+            id="nextButton"
+            style="display:none;"
+            onclick="nextQuestion()">
+
+            Question suivante →
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ÉTAPE 3 — MOT DE PASSE
+===================================================== -->
+
+<div id="step3" class="page">
+
+    <div class="heart">
+        🔐
+    </div>
+
+    <div class="small-title">
+        Troisième étape
+    </div>
+
+    <h2>
+        Mot de passe
+    </h2>
+
+    <p>
+        Pour accéder à la dernière étape,
+        tu dois trouver le mot de passe. ❤️
+    </p>
+
+
+    <div class="indices">
+
+        <div class="indice">
+            <strong>Indice n°1 🗓️</strong><br>
+            C'est une date que je n'oublierai
+            probablement jamais.
+        </div>
+
+        <div class="indice">
+            <strong>Indice n°2 ❤️</strong><br>
+            C'est le jour où une simple rencontre
+            a commencé à devenir quelque chose
+            de beaucoup plus important.
+        </div>
+
+        <div class="indice">
+            <strong>Indice n°3 👀</strong><br>
+            Cette date contient le jour,
+            le mois et l'année qui ont changé
+            beaucoup de choses pour nous.
+        </div>
+
+        <div class="indice">
+            <strong>Indice n°4 🫂</strong><br>
+            Si tu connais notre histoire,
+            tu devrais normalement la connaître...
+        </div>
+
+        <div class="indice">
+            <strong>Indice n°5 🤭</strong><br>
+            C'est le jour où
+            <strong>nous deux</strong>,
+            on a commencé à exister comme « nous ».
+        </div>
+
+    </div>
+
+
+    <p style="color:#ff91ad;">
+        Alors... tu penses avoir trouvé ? ❤️
+    </p>
+
+
+    <input
+        id="password"
+        type="text"
+        placeholder="Entre le mot de passe">
+
+    <br>
+
+    <button onclick="checkPassword()">
+        Déverrouiller 🔓
+    </button>
+
+    <p id="passwordResult"></p>
+
+</div>
+
+
+<!-- =====================================================
+     ÉTAPE 4 — DÉCLARATION
+===================================================== -->
+
+<div id="step4" class="page">
+
+    <div class="heart">
+        ❤️
+    </div>
+
+    <div class="small-title">
+        Dernière étape
+    </div>
+
+    <h2>
+        Pour toi, Sassou
+    </h2>
+
+
+    <div class="letter">
+
+        <p>
+            2 ans.
+        </p>
+
+        <p>
+            Quand j'y pense, je me rends compte
+            de tout ce qu'on a déjà vécu depuis
+            le jour où nos chemins se sont croisés.
+        </p>
+
+        <p>
+            Il y a eu tellement de moments,
+            tellement de discussions, de rires,
+            de petites habitudes et de souvenirs.
+        </p>
+
+        <p>
+            Et surtout tellement de moments où
+            je me suis dit que j'avais vraiment
+            de la chance de t'avoir dans ma vie.
+        </p>
+
+        <p>
+            En deux ans, tu es devenue une partie
+            importante de ma vie, de mes pensées
+            et de tous les projets que j'imagine
+            pour la suite.
+        </p>
+
+        <p>
+            Même quand la distance nous sépare,
+            ça ne change rien à ce que je ressens
+            pour toi.
+        </p>
+
+        <p>
+            Aujourd'hui on fête nos 2 ans,
+            et j'espère sincèrement que ce n'est
+            que le début.
+        </p>
+
+        <p>
+            J'espère pouvoir revivre encore plein
+            de moments avec toi. Revivre ceux qu'on
+            a déjà vécus, mais surtout en créer
+            tellement d'autres qu'on ne saura même
+            plus lesquels choisir comme nos préférés.
+        </p>
+
+        <p>
+            J'espère voyager avec toi, découvrir
+            plein de choses, rire pour rien avec toi,
+            avoir encore des centaines de conversations
+            inutiles et surtout continuer à avancer
+            avec toi.
+        </p>
+
+        <p>
+            J'espère qu'un jour, quand on regardera
+            derrière nous, on pourra se dire :
+        </p>
+
+        <p style="color:#ff6f98; text-align:center;">
+            « Regarde tout ce qu'on a construit ensemble. »
+        </p>
+
+        <p>
+            Alors merci pour ces deux années, Sassou.
+            Merci pour tous les souvenirs, pour tous
+            les moments et simplement merci d'être toi.
+        </p>
+
+        <p>
+            J'espère pouvoir te souhaiter encore notre
+            anniversaire de rencontre l'année prochaine,
+            puis l'année d'après, et encore après...
+            et revivre tout ça encore et encore avec toi. ❤️
+        </p>
+
+    </div>
+
+
+    <h2 style="color:#ff6f98;">
+        Joyeux anniversaire de rencontre
+        mon amour ❤️
+    </h2>
+
+    <p>
+        2 ans de nous.
+        Et j'espère tellement d'autres à venir.
+    </p>
+
+    <h1>
+        Je t'aime ❤️
+    </h1>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   ADRESSES DES 4 ÉTAPES
+===================================================== */
+
+const baseURL =
+    window.location.href.split("?")[0];
+
+const urls = {
+
+    1: baseURL + "?step=1",
+
+    2: baseURL + "?step=2",
+
+    3: baseURL + "?step=3",
+
+    4: baseURL + "?step=4"
+
+};
+
+
+/* =====================================================
+   CRÉATION DES QR
+===================================================== */
+
+function createQR(number) {
+
+    const img =
+        document.getElementById(
+            "qr" + number
+        );
+
+    img.src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=500x500&data="
+        +
+        encodeURIComponent(
+            urls[number]
+        );
+}
+
+for (
+    let i = 1;
+    i <= 4;
+    i++
+) {
+    createQR(i);
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function showPage(page) {
+
+    const pages =
+        document.querySelectorAll(
+            ".page"
+        );
+
+    pages.forEach(
+        function(element) {
+
+            element.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+    document
+        .getElementById(page)
+        .classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    if (page === "step2") {
+        startQuiz();
+    }
+}
+
+
+/* =====================================================
+   OUVRIR UNE ÉTAPE
+===================================================== */
+
+function openStep(number) {
+
+    window.open(
+        urls[number],
+        "_blank"
+    );
+
+}
+
+
+/* =====================================================
+   TÉLÉCHARGER QR
+===================================================== */
+
+function downloadQR(number) {
+
+    const link =
+        document.createElement("a");
+
+    link.href =
+        "https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&data="
+        +
+        encodeURIComponent(
+            urls[number]
+        );
+
+    link.download =
+        "QR-Sassou-" +
+        number +
+        ".png";
+
+    link.target = "_blank";
+
+    link.click();
+
+}
+
+
+/* =====================================================
+   QUIZ
+===================================================== */
+
+const questions = [
+
+    {
+        question:
+            "Quel est le premier surnom que je t'ai donné ? ❤️",
+
+        answers: [
+            "Sassou",
+            "Sasa",
+            "La miss",
+            "Hbiba"
+        ],
+
+        correct: 3
+    },
+
+
+    {
+        question:
+            "Qui boude le plus longtemps ? 😂",
+
+        answers: [
+            "Moi",
+            "Sassou",
+            "Ça dépend de qui a raison",
+            "Personne"
+        ],
+
+        correct: 1
+    },
+
+
+    {
+        question:
+            "Qui dit le plus souvent « j'ai faim » ? 😂",
+
+        answers: [
+            "Moi",
+            "Sassou",
+            "Les deux",
+            "On mange déjà pourtant 😭"
+        ],
+
+        correct: 1
+    },
+
+
+    {
+        question:
+            "Qui est le plus susceptible de répondre « rien » alors qu'il y a clairement quelque chose ? 👀",
+
+        answers: [
+            "Moi",
+            "Sassou",
+            "Les deux",
+            "Aucun"
+        ],
+
+        correct: 1
+    },
+
+
+    {
+        question:
+            "Qui est le plus jaloux ? 👀",
+
+        answers: [
+            "Moi",
+            "Sassou",
+            "Les deux",
+            "On ne parlera pas de ça 😂"
+        ],
+
+        correct: 3
+    }
+
+];
+
+
+let currentQuestion = 0;
+let score = 0;
+
+
+function startQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    showQuestion();
+
+}
+
+
+function showQuestion() {
+
+    const q =
+        questions[
+            currentQuestion
+        ];
+
+    document
+        .getElementById("progress")
+        .textContent =
+        "Question " +
+        (currentQuestion + 1) +
+        " / " +
+        questions.length;
+
+    document
+        .getElementById("question")
+        .textContent =
+        q.question;
+
+    const answers =
+        document.getElementById(
+            "answers"
+        );
+
+    answers.innerHTML = "";
+
+    document
+        .getElementById("feedback")
+        .textContent = "";
+
+    document
+        .getElementById("nextButton")
+        .style.display =
+        "none";
+
+
+    q.answers.forEach(
+        function(answer, index) {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+            button.textContent =
+                answer;
+
+            button.className =
+                "answer";
+
+            button.onclick =
+                function() {
+
+                    answerQuestion(
+                        index,
+                        button
+                    );
+
+                };
+
+            answers.appendChild(
+                button
+            );
+
+        }
+    );
+
+}
+
+
+function answerQuestion(
+    selected,
+    button
+) {
+
+    const q =
+        questions[
+            currentQuestion
+        ];
+
+    const buttons =
+        document.querySelectorAll(
+            ".answer"
+        );
+
+    buttons.forEach(
+        function(b) {
+
+            b.disabled = true;
+
+        }
+    );
+
+
+    if (
+        selected ===
+        q.correct
+    ) {
+
+        score++;
+
+        button.classList.add(
+            "correct"
+        );
+
+        document
+            .getElementById("feedback")
+            .textContent =
+            "Bonne réponse ❤️";
+
+    }
+
+    else {
+
+        button.classList.add(
+            "wrong"
+        );
+
+        buttons[
+            q.correct
+        ].classList.add(
+            "correct"
+        );
+
+        document
+            .getElementById("feedback")
+            .textContent =
+            "Pas tout à fait 😏";
+
+    }
+
+
+    document
+        .getElementById("nextButton")
+        .style.display =
+        "inline-block";
+
+}
+
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (
+        currentQuestion >=
+        questions.length
+    ) {
+
+        document
+            .getElementById("question")
+            .textContent =
+            "Ton score : " +
+            score +
+            " / " +
+            questions.length +
+            " ❤️";
+
+
+        document
+            .getElementById("answers")
+            .innerHTML = "";
+
+
+        document
+            .getElementById("feedback")
+            .textContent =
+            "Peu importe ton score... " +
+            "j'espère surtout que tu sais " +
+            "à quel point je t'aime. ❤️";
+
+
+        const next =
+            document.getElementById(
+                "nextButton"
+            );
+
+
+        next.textContent =
+            "Passer à la suite →";
+
+
+        next.onclick =
+            function() {
+
+                showPage("step3");
+
+            };
+
+        return;
+
+    }
+
+
+    showQuestion();
+
+}
+
+
+/* =====================================================
+   MOT DE PASSE
+===================================================== */
+
+const PASSWORD =
+    "18aout";
+
+
+function checkPassword() {
+
+    const input =
+        document
+            .getElementById("password")
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    const result =
+        document.getElementById(
+            "passwordResult"
+        );
+
+
+    if (
+        input ===
+        PASSWORD.toLowerCase()
+    ) {
+
+        result.style.color =
+            "#70e09b";
+
+        result.textContent =
+            "Mot de passe correct ❤️";
+
+
+        setTimeout(
+            function() {
+
+                showPage("step4");
+
+            },
+            900
+        );
+
+    }
+
+    else {
+
+        result.style.color =
+            "#ff6f91";
+
+        result.textContent =
+            "Hmm... essaie encore 😏";
+
+    }
+
+}
+
+
+/* =====================================================
+   OUVERTURE DIRECTE PAR ?step=
+===================================================== */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const requestedStep =
+    params.get("step");
+
+
+if (
+    requestedStep === "1"
+) {
+
+    showPage("step1");
+
+}
+
+
+if (
+    requestedStep === "2"
+) {
+
+    showPage("step2");
+
+}
+
+
+if (
+    requestedStep === "3"
+) {
+
+    showPage("step3");
+
+}
+
+
+if (
+    requestedStep === "4"
+) {
+
+    showPage("step4");
+
+}
+
+</script>
+
+</body>
+</html>
